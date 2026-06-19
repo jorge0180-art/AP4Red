@@ -1,0 +1,21 @@
+<ion-app>
+
+  <ion-header *ngIf="!isOnline">
+    <ion-toolbar color="danger">
+      <ion-title>
+        ⚠ Sin conexión a Internet
+      </ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-header *ngIf="isOnline">
+    <ion-toolbar color="success">
+      <ion-title>
+        ✓ Conectado
+      </ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-router-outlet></ion-router-outlet>
+
+</ion-app>

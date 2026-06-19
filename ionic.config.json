@@ -1,0 +1,7 @@
+{
+  "name": "AP4Red",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

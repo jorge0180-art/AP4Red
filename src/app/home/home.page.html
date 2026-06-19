@@ -1,0 +1,90 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Monitor de Conectividad</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- Estado de conexión -->
+  <ion-card [color]="isOnline ? 'success' : 'danger'">
+    <ion-card-content>
+      <h2>
+        <span *ngIf="checkCount === 0">⏳ Verificando...</span>
+        <span *ngIf="checkCount > 0">
+          {{ isOnline ? '🟢 Estado: Online' : '🔴 Estado: Offline' }}
+        </span>
+      </h2>
+      <p *ngIf="checkCount > 0">
+        Estado actual: {{ isOnline ? 'Conectado' : 'Sin conexión' }}
+      </p>
+      <p *ngIf="checkCount === 0" style="font-size: 12px; color: #666;">
+        ⏳ Esperando verificación de conexión...
+      </p>
+      <p *ngIf="checkCount > 0" style="font-size: 12px; color: #666;">
+        {{ isOnline ? '🌐' : '📡' }} 
+        {{ isOnline ? 'Tienes acceso a Internet' : '⚠️ Sin conexión a Internet' }}
+      </p>
+      <p style="font-size: 12px; color: #666; margin-top: 10px;">
+        📋 Peticiones pendientes: <strong>{{ pendingRequests }}</strong>
+      </p>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Botones de acción -->
+  <div style="display: flex; gap: 10px; flex-direction: column;">
+    <div 
+      (click)="saveTestData()" 
+      style="
+        padding: 15px; 
+        background: #4CAF50; 
+        color: white; 
+        border-radius: 8px; 
+        text-align: center; 
+        cursor: pointer;
+        font-weight: bold;
+      ">
+      💾 Guardar datos (Offline)
+    </div>
+
+    <div 
+      (click)="syncNow()" 
+      style="
+        padding: 15px; 
+        background: #FF9800; 
+        color: white; 
+        border-radius: 8px; 
+        text-align: center; 
+        cursor: pointer;
+        font-weight: bold;
+      ">
+      🔄 Sincronizar ahora
+    </div>
+
+    <div 
+      (click)="forceCheck()" 
+      style="
+        padding: 15px; 
+        background: #3880ff; 
+        color: white; 
+        border-radius: 8px; 
+        text-align: center; 
+        cursor: pointer;
+        font-weight: bold;
+      ">
+      🔍 Verificar conexión
+    </div>
+  </div>
+
+  <!-- Información de depuración -->
+  <div style="margin-top: 20px; padding: 15px; background: #f0f0f0; border-radius: 8px;">
+    <p style="margin: 0; font-size: 14px; font-weight: bold;">🔍 Información de depuración:</p>
+    <p style="margin: 5px 0; font-size: 12px;">Estado: <strong>{{ isOnline ? 'Online ✅' : 'Offline ❌' }}</strong></p>
+    <p style="margin: 5px 0; font-size: 12px;">navigator.onLine: <strong>{{ navigatorOnLine }}</strong></p>
+    <p style="margin: 5px 0; font-size: 12px;">Verificaciones: <strong>{{ checkCount }}</strong></p>
+    <p style="margin: 5px 0; font-size: 12px;">Peticiones pendientes: <strong>{{ pendingRequests }}</strong></p>
+    <p style="margin: 5px 0; font-size: 10px; color: #666;">Abre la consola (F12) para ver los mensajes</p>
+    <p style="margin: 5px 0; font-size: 10px; color: #666;">⏱️ Verificación automática cada 5 segundos</p>
+  </div>
+
+</ion-content>
